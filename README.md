@@ -3,3 +3,4 @@ An IoT-based smart irrigation system for optimizing pump schedules, monitoring f
 Team members-
 Team leader-Roshan Mishra
 Team Member 1-Sampat Pattanaik
+Team member 2
