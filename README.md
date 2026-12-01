@@ -36,7 +36,9 @@
 <img src="docs/images/dashboard.jpg" alt="MoistureX dashboard" width="900">
 
 </div>
-<a  href="https://roshx.me/MoistureX" <a https://img.shields.io/badge/Demo%20Website-View-4e7f4d?style=for-the-badge></a>><a/>
+
+[![VIEW WEBSITE](https://shields.io)](https://roshx.me/MoistureX/)
+
 ---
 
 ## 📑 Table of contents
