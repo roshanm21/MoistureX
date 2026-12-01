@@ -9,7 +9,6 @@
   <img src="https://img.shields.io/badge/Problem-TX--AGR--03-1e88e5?style=for-the-badge" alt="TX-AGR-03">
   <img src="https://img.shields.io/badge/Domain-Agriculture-8bc34a?style=for-the-badge" alt="Agriculture">
 </p>
-<a href="https://roshx.me/MoistureX/">View Demo Website</a>
 <p>
   <img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32">
   <img src="https://img.shields.io/badge/MicroPython-2B2728?style=flat-square&logo=micropython&logoColor=white" alt="MicroPython">
@@ -21,6 +20,7 @@
   <img src="https://img.shields.io/badge/Twilio-F22F46?style=flat-square&logo=twilio&logoColor=white" alt="Twilio">
   <img src="https://img.shields.io/badge/Open--Meteo-API-0ea5e9?style=flat-square" alt="Open-Meteo">
   <img src="https://img.shields.io/badge/Language-English%20%7C%20Odia-6d4c41?style=flat-square" alt="English and Odia">
+  <a href="https://roshx.me/MoistureX/">View Demo Website</a>
 </p>
 
 <p>
