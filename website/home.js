@@ -2,7 +2,7 @@ if (localStorage.getItem("loggedin") != "yes") {
   window.location.href = "login.html";
 }
 
-var user = localStorage.getItem("user");
+let user = localStorage.getItem("user");
 if (user != null) {
   document.getElementById("hello").innerHTML = "Logged in as " + user;
 }

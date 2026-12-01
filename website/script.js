@@ -2,11 +2,11 @@ if (localStorage.getItem("loggedin") != "yes") {
   window.location.href = "login.html";
 }
 
-var firebaseUrl = "";
+let firebaseUrl = "";
 
-var latitude = 20.30;
-var longitude = 85.82;
-var placeName = "Bhubaneswar";
+let latitude = 20.30;
+let longitude = 85.82;
+let placeName = "Bhubaneswar";
 
 if (localStorage.getItem("lat") != null) {
   latitude = Number(localStorage.getItem("lat"));
@@ -16,37 +16,37 @@ if (localStorage.getItem("place") != null) {
   placeName = localStorage.getItem("place");
 }
 
-var dryValue = 3200;
-var wetValue = 1400;
-var pulsesPerLitre = 98 * 60;
+let dryValue = 3200;
+let wetValue = 1400;
+let pulsesPerLitre = 98 * 60;
 
-var pumpOn = false;
-var busy = false;
-var soilRaw = 2650;
-var current = 0;
-var voltage = 5.0;
-var flowRate = 0;
-var flowHz = 0;
-var totalPulses = 0;
-var runLitres = 0;
-var targetLitres = 0;
-var startTime = "-";
-var runBy = "";
-var soilWasDry = false;
-var filterType = "all";
-var speed = 1;
-var rainTest = false;
-var rainChance = 0;
-var rainSkipped = false;
-var noFlowSeconds = 0;
-var demoNoWater = false;
+let pumpOn = false;
+let busy = false;
+let soilRaw = 2650;
+let current = 0;
+let voltage = 5.0;
+let flowRate = 0;
+let flowHz = 0;
+let totalPulses = 0;
+let runLitres = 0;
+let targetLitres = 0;
+let startTime = "-";
+let runBy = "";
+let soilWasDry = false;
+let filterType = "all";
+let speed = 1;
+let rainTest = false;
+let rainChance = 0;
+let rainSkipped = false;
+let noFlowSeconds = 0;
+let demoNoWater = false;
 
-var mode = localStorage.getItem("mode");
+let mode = localStorage.getItem("mode");
 if (mode == null) {
   mode = "auto";
 }
 
-var setup = JSON.parse(localStorage.getItem("setup"));
+let setup = JSON.parse(localStorage.getItem("setup"));
 if (setup == null) {
   setup = {
     size: 0.05,
@@ -58,12 +58,12 @@ if (setup == null) {
   };
 }
 
-var lang = localStorage.getItem("lang");
+let lang = localStorage.getItem("lang");
 if (lang == null) {
   lang = "en";
 }
 
-var today = new Date().toDateString();
+let today = new Date().toDateString();
 if (localStorage.getItem("day") != today) {
   localStorage.setItem("day", today);
   localStorage.setItem("runSeconds", 0);
@@ -72,17 +72,17 @@ if (localStorage.getItem("day") != today) {
   localStorage.setItem("pulses", 0);
 }
 
-var runSeconds = Number(localStorage.getItem("runSeconds"));
-var waterUsed = Number(localStorage.getItem("waterUsed"));
-var unitsUsed = Number(localStorage.getItem("unitsUsed"));
+let runSeconds = Number(localStorage.getItem("runSeconds"));
+let waterUsed = Number(localStorage.getItem("waterUsed"));
+let unitsUsed = Number(localStorage.getItem("unitsUsed"));
 totalPulses = Number(localStorage.getItem("pulses"));
 
-var logs = JSON.parse(localStorage.getItem("logs"));
+let logs = JSON.parse(localStorage.getItem("logs"));
 if (logs == null) {
   logs = [];
 }
 
-var words = {
+let words = {
   en: {
     t_pump: "Pump status",
     t_soil: "Soil moisture",
@@ -200,17 +200,17 @@ var words = {
 };
 
 function getTime() {
-  var d = new Date();
-  var h = d.getHours();
-  var m = d.getMinutes();
+  let d = new Date();
+  let h = d.getHours();
+  let m = d.getMinutes();
   if (h < 10) h = "0" + h;
   if (m < 10) m = "0" + m;
   return h + ":" + m;
 }
 
 function getFullTime() {
-  var d = new Date();
-  var s = d.getSeconds();
+  let d = new Date();
+  let s = d.getSeconds();
   if (s < 10) s = "0" + s;
   return getTime() + ":" + s;
 }
@@ -230,15 +230,15 @@ function niceMinutes(min) {
   if (min < 60) {
     return min.toFixed(1) + " min";
   }
-  var h = Math.floor(min / 60);
-  var m = Math.round(min % 60);
+  let h = Math.floor(min / 60);
+  let m = Math.round(min % 60);
   return h + " h " + m + " min";
 }
 
 function showLang() {
-  var w = words[lang];
-  var ids = ["t_pump", "t_soil", "t_raw", "t_flowcard", "t_signal", "t_pulses", "t_flow", "t_motor", "t_thisrun", "t_runtime", "t_water", "t_units", "t_rain", "t_chart", "t_chartnote", "t_log", "l_land", "l_soiltype", "l_crop", "l_pumpflow", "l_result", "savebtn", "startbtn", "stopbtn", "autobtn", "manualbtn", "logoutbtn", "homebtn", "clearbtn", "f_all", "f_pump", "f_issue", "langbtn"];
-  for (var i = 0; i < ids.length; i++) {
+  let w = words[lang];
+  let ids = ["t_pump", "t_soil", "t_raw", "t_flowcard", "t_signal", "t_pulses", "t_flow", "t_motor", "t_thisrun", "t_runtime", "t_water", "t_units", "t_rain", "t_chart", "t_chartnote", "t_log", "l_land", "l_soiltype", "l_crop", "l_pumpflow", "l_result", "savebtn", "startbtn", "stopbtn", "autobtn", "manualbtn", "logoutbtn", "homebtn", "clearbtn", "f_all", "f_pump", "f_issue", "langbtn"];
+  for (let i = 0; i < ids.length; i++) {
     document.getElementById(ids[i]).innerHTML = w[ids[i]];
   }
   if (myChart) {
@@ -270,7 +270,7 @@ function logout() {
 }
 
 function addLog(type, textEn, textOr) {
-  var item = {
+  let item = {
     type: type,
     en: textEn,
     or: textOr,
@@ -285,12 +285,12 @@ function addLog(type, textEn, textOr) {
 }
 
 function showLog() {
-  var list = document.getElementById("loglist");
-  var html = "";
-  for (var i = 0; i < logs.length; i++) {
-    var item = logs[i];
+  let list = document.getElementById("loglist");
+  let html = "";
+  for (let i = 0; i < logs.length; i++) {
+    let item = logs[i];
     if (filterType == "all" || filterType == item.type) {
-      var text = item.en;
+      let text = item.en;
       if (lang == "or") {
         text = item.or;
       }
@@ -321,7 +321,7 @@ function clearLog() {
 }
 
 function getArea() {
-  var size = Number(setup.size);
+  let size = Number(setup.size);
   if (setup.unit == "acre") return size * 4046.86;
   if (setup.unit == "decimal") return size * 40.47;
   if (setup.unit == "hectare") return size * 10000;
@@ -347,7 +347,7 @@ function getWaterNeeded() {
 }
 
 function getMinutesNeeded() {
-  var f = Number(setup.flow);
+  let f = Number(setup.flow);
   if (f <= 0) {
     f = 1.2;
   }
@@ -368,15 +368,15 @@ function fillSetupForm() {
 }
 
 function showSetupResult() {
-  var w = words[lang];
+  let w = words[lang];
   document.getElementById("needwater").innerHTML = niceLitres(getWaterNeeded());
   document.getElementById("needtime").innerHTML = w.about + " " + niceMinutes(getMinutesNeeded()) + " " + w.at + " " + Number(setup.flow).toFixed(1) + " L/min";
   document.getElementById("autonote").innerHTML = "· " + w.autobelow + " " + getDryLimit() + "%";
 }
 
 function saveSetup() {
-  var size = Number(document.getElementById("landsize").value);
-  var flow = Number(document.getElementById("pumpflow").value);
+  let size = Number(document.getElementById("landsize").value);
+  let flow = Number(document.getElementById("pumpflow").value);
   if (size <= 0) {
     alert("Please enter land size");
     return;
@@ -398,7 +398,7 @@ function saveSetup() {
 }
 
 function getSoilPercent() {
-  var percent = Math.round((dryValue - soilRaw) / (dryValue - wetValue) * 100);
+  let percent = Math.round((dryValue - soilRaw) / (dryValue - wetValue) * 100);
   if (percent < 0) percent = 0;
   if (percent > 100) percent = 100;
   return percent;
@@ -411,9 +411,9 @@ function setSoilPercent(p) {
 }
 
 function showSoil() {
-  var percent = getSoilPercent();
-  var tag = document.getElementById("soiltag");
-  var fill = document.getElementById("soilfill");
+  let percent = getSoilPercent();
+  let tag = document.getElementById("soiltag");
+  let fill = document.getElementById("soilfill");
   document.getElementById("soilpercent").innerHTML = percent + "%";
   document.getElementById("soilraw").innerHTML = soilRaw;
   fill.style.width = percent + "%";
@@ -464,7 +464,7 @@ function setMode(m) {
 }
 
 function showPump() {
-  var light = document.getElementById("light");
+  let light = document.getElementById("light");
   if (busy) {
     return;
   }
@@ -500,7 +500,7 @@ function showFlow() {
   document.getElementById("flow").innerHTML = flowRate.toFixed(2) + " L/min";
   document.getElementById("motorline").innerHTML = current.toFixed(2) + " A · " + voltage.toFixed(1) + " V";
   document.getElementById("runlitres").innerHTML = niceLitres(runLitres) + " / " + niceLitres(targetLitres);
-  var p = 0;
+  let p = 0;
   if (targetLitres > 0) {
     p = runLitres / targetLitres * 100;
   }
@@ -509,9 +509,9 @@ function showFlow() {
 }
 
 function showStats() {
-  var h = Math.floor(runSeconds / 3600);
-  var m = Math.floor((runSeconds % 3600) / 60);
-  var s = Math.floor(runSeconds % 60);
+  let h = Math.floor(runSeconds / 3600);
+  let m = Math.floor((runSeconds % 3600) / 60);
+  let s = Math.floor(runSeconds % 60);
   if (h < 10) h = "0" + h;
   if (m < 10) m = "0" + m;
   if (s < 10) s = "0" + s;
@@ -523,8 +523,8 @@ function showStats() {
 function everySecond() {
   showClock();
   if (pumpOn) {
-    var pulsesNow = flowHz * speed;
-    var litresNow = pulsesNow / pulsesPerLitre;
+    let pulsesNow = flowHz * speed;
+    let litresNow = pulsesNow / pulsesPerLitre;
     totalPulses = totalPulses + pulsesNow;
     runLitres = runLitres + litresNow;
     waterUsed = waterUsed + litresNow;
@@ -546,7 +546,7 @@ function everySecond() {
     }
 
     if (runLitres >= targetLitres && targetLitres > 0) {
-      var given = niceLitres(runLitres);
+      let given = niceLitres(runLitres);
       turnOff("Target water given (" + given + "), motor stopped", "ଦରକାରୀ ପାଣି ଦିଆଗଲା (" + given + "), ମୋଟର ବନ୍ଦ");
     }
     showFlow();
@@ -555,10 +555,10 @@ function everySecond() {
 }
 
 function waitCountdown(text, seconds) {
-  var count = seconds;
-  var box = document.getElementById("waiting");
+  let count = seconds;
+  let box = document.getElementById("waiting");
   box.innerHTML = text + count + "s";
-  var timer = setInterval(function () {
+  let timer = setInterval(function () {
     count = count - 1;
     if (count <= 0) {
       clearInterval(timer);
@@ -610,7 +610,7 @@ function turnOn(by) {
     }
     startTime = getFullTime();
     showPump();
-    var target = niceLitres(targetLitres);
+    let target = niceLitres(targetLitres);
     if (by == "auto") {
       addLog("pump", "Auto start: soil dry (" + getSoilPercent() + "%) · giving " + target + " to the field", "ଅଟୋ ଚାଲୁ: ମାଟି ଶୁଖିଲା (" + getSoilPercent() + "%) · ଜମିକୁ " + target + " ଦିଆଯିବ");
     } else {
@@ -684,7 +684,7 @@ function autoCheck() {
   if (mode != "auto" || busy) {
     return;
   }
-  var p = getSoilPercent();
+  let p = getSoilPercent();
   if (!pumpOn && p < getDryLimit()) {
     if (rainChance >= 60) {
       if (rainSkipped == false) {
@@ -714,8 +714,8 @@ function demoData() {
       flowHz = 0;
     }
 
-    var litres5 = (flowRate / 60) * 5 * speed;
-    var gain = 0;
+    let litres5 = (flowRate / 60) * 5 * speed;
+    let gain = 0;
     if (targetLitres > 0) {
       gain = litres5 / targetLitres * 50;
     }
@@ -731,7 +731,7 @@ function demoData() {
       motorIssue("Low voltage (3.9 V) detected", "କମ୍ ଭୋଲ୍ଟେଜ (3.9 V) ଧରାପଡିଲା");
     }
   } else {
-    var dryNow = (0.1 + Math.random() * 0.15) * speed;
+    let dryNow = (0.1 + Math.random() * 0.15) * speed;
     soilRaw = soilRaw + Math.round(dryNow / 100 * (dryValue - wetValue));
     if (soilRaw > 3150) {
       soilRaw = 3150;
@@ -748,7 +748,7 @@ function demoData() {
   }
 }
 
-var lastFault = "";
+let lastFault = "";
 
 function readFirebase() {
   fetch(firebaseUrl + "/site_01.json")
@@ -770,7 +770,7 @@ function readFirebase() {
       }
       if (data.pulses != undefined) totalPulses = Number(data.pulses);
 
-      var wasOn = pumpOn;
+      let wasOn = pumpOn;
       pumpOn = data.pump == "ON";
       if (pumpOn && !wasOn && startTime == "-") {
         startTime = getFullTime();
@@ -794,7 +794,7 @@ function showPlace() {
 }
 
 function getPlaceName() {
-  var url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + latitude + "&longitude=" + longitude + "&localityLanguage=en";
+  let url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + latitude + "&longitude=" + longitude + "&localityLanguage=en";
   fetch(url)
     .then(function (res) {
       return res.json();
@@ -844,16 +844,16 @@ function getRain() {
   if (rainTest) {
     return;
   }
-  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude + "&hourly=precipitation_probability&forecast_days=2&timezone=auto";
+  let url = "https://api.open-meteo.com/v1/forecast?latitude=" + latitude + "&longitude=" + longitude + "&hourly=precipitation_probability&forecast_days=2&timezone=auto";
   fetch(url)
     .then(function (res) {
       return res.json();
     })
     .then(function (data) {
-      var list = data.hourly.precipitation_probability;
-      var hourNow = new Date().getHours();
-      var max = 0;
-      for (var i = hourNow; i < hourNow + 24 && i < list.length; i++) {
+      let list = data.hourly.precipitation_probability;
+      let hourNow = new Date().getHours();
+      let max = 0;
+      for (let i = hourNow; i < hourNow + 24 && i < list.length; i++) {
         if (list[i] > max) {
           max = list[i];
         }
@@ -887,7 +887,7 @@ function showRainNote() {
 }
 
 function setSoil() {
-  var p = Number(document.getElementById("soilslider").value);
+  let p = Number(document.getElementById("soilslider").value);
   setSoilPercent(p);
   showSoil();
 }
@@ -909,21 +909,21 @@ function useApiRain() {
   getRain();
 }
 
-var myChart = null;
-var chartLabels = [];
-var pumpData = [];
-var soilData = [];
+let myChart = null;
+let chartLabels = [];
+let pumpData = [];
+let soilData = [];
 
 function makeFakeHistory() {
-  var now = new Date();
-  var raw = 2500;
-  for (var i = 40; i > 0; i--) {
-    var t = new Date(now.getTime() - i * 3 * 60 * 1000);
-    var h = t.getHours();
-    var m = t.getMinutes();
+  let now = new Date();
+  let raw = 2500;
+  for (let i = 40; i > 0; i--) {
+    let t = new Date(now.getTime() - i * 3 * 60 * 1000);
+    let h = t.getHours();
+    let m = t.getMinutes();
     if (h < 10) h = "0" + h;
     if (m < 10) m = "0" + m;
-    var on = 0;
+    let on = 0;
     if ((i <= 32 && i >= 24) || (i <= 12 && i >= 8)) {
       on = 1;
     }
@@ -942,7 +942,7 @@ function makeFakeHistory() {
 }
 
 function makeChart() {
-  var ctx = document.getElementById("pumpchart");
+  let ctx = document.getElementById("pumpchart");
   myChart = new Chart(ctx, {
     type: "line",
     data: {
