@@ -446,10 +446,10 @@ MoistureX/
 | Member | Role |
 | :-- | :-- |
 | **Roshan Mishra** ([@roshanm21](https://github.com/roshanm21)) | Team lead, ideator |
-| **Sourav Pradhan** | Research and pitch |
-| **Asmit Kumar Sathua** | Website and dashboard |
-| **Sampat Pattanaik** | Firebase backend management |
-| **Smarina Shree Dash** | Hardware and firmware |
+| **Sourav Pradhan** ([@souravpradhan057](https://github.com/souravpradhan057)) | Research and pitch |
+| **Asmit Kumar Sathua** ([@asmitkumarsathua](https://github.com/asmitkumarsathua)) | Website and dashboard |
+| **Sampat Pattanaik** ([@Sam79-dev](https://github.com/Sam79-dev)) | Firebase backend management |
+| **Smarina Shree Dash**  ([@dashsmarina-a11y](https://github.com/dashsmarina-a11y)) | Hardware and firmware |
 
 </div>
 
