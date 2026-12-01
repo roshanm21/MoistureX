@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/Twilio-F22F46?style=flat-square&logo=twilio&logoColor=white" alt="Twilio">
   <img src="https://img.shields.io/badge/Open--Meteo-API-0ea5e9?style=flat-square" alt="Open-Meteo">
   <img src="https://img.shields.io/badge/Language-English%20%7C%20Odia-6d4c41?style=flat-square" alt="English and Odia">
-  <a href="https://roshx.me/MoistureX/">View Demo Website</a>
+
 </p>
 
 <p>
@@ -34,7 +34,7 @@
 </p>
 
 <img src="docs/images/dashboard.jpg" alt="MoistureX dashboard" width="900">
-
+  <a href="https://roshx.me/MoistureX/">View Demo Website</a>
 </div>
 
 ---
