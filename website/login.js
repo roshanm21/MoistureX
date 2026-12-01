@@ -14,12 +14,14 @@ function showLang() {
     document.getElementById("passlabel").innerHTML = "Password";
     document.getElementById("loginbtn").innerHTML = "Login";
     document.getElementById("langbtn").innerHTML = "ଓଡ଼ିଆ";
+    document.getElementById("demobtn").innerHTML = "Try Demo without Login";
   } else {
     document.getElementById("subtext").innerHTML = "ପାଣି ପଞ୍ଚାୟତ ପାଇଁ ସ୍ମାର୍ଟ ଲିଫ୍ଟ ଜଳସେଚନ";
     document.getElementById("userlabel").innerHTML = "ଉପଯୋଗକର୍ତ୍ତା ନାମ";
     document.getElementById("passlabel").innerHTML = "ପାସୱାର୍ଡ";
     document.getElementById("loginbtn").innerHTML = "ଲଗଇନ୍";
     document.getElementById("langbtn").innerHTML = "English";
+    document.getElementById("demobtn").innerHTML = "ଲଗଇନ୍ ବିନା ଡେମୋ ଦେଖନ୍ତୁ";
   }
 }
 
@@ -58,6 +60,12 @@ function login() {
       error.innerHTML = "ଭୁଲ ନାମ କିମ୍ବା ପାସୱାର୍ଡ";
     }
   }
+}
+
+function demoLogin() {
+  localStorage.setItem("loggedin", "yes");
+  localStorage.setItem("user", "demo");
+  window.location.href = "index.html";
 }
 
 document.getElementById("password").addEventListener("keyup", function (e) {

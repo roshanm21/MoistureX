@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoistureX - Smart Lift Irrigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="home.css?v=3">
+</head>
+<body class="homepage">
+
+<div class="nav">
+  <div class="logo">
+    <img class="logoimg" src="logo-icon.svg" alt="MoistureX logo">
+    <h2>Moisture<span class="x">X</span></h2>
+  </div>
+  <div class="navlinks">
+    <a href="#problem">Problem</a>
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#team">Team</a>
+    <button class="navbtn" onclick="openDemo()">See Demo</button>
+    <button class="navout" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="herotext">
+    <span class="pill">SOA TechExpress 2026 · TX-AGR-03 · Agriculture</span>
+    <h1>Smart pump scheduling and water audit for Odisha's lift irrigation</h1>
+    <p>MoistureX tells the operator which field needs water, when to run the pump and for how long, and shows if the water and electricity used were reasonable. Farmers can check it from the website, by SMS, or just by calling and pressing 1 2 3.</p>
+    <div class="herobtns">
+      <button class="bigbtn" onclick="openDemo()">See Live Demo</button>
+      <a class="linebtn" href="#how">How it works</a>
+    </div>
+    <p class="hello" id="hello"></p>
+  </div>
+  <div class="herobox">
+    <div class="minicard">
+      <p>Pump status</p>
+      <h3><span class="dot"></span> ON</h3>
+    </div>
+    <div class="minicard">
+      <p>Soil moisture</p>
+      <h3>42% · Good</h3>
+    </div>
+    <div class="minicard">
+      <p>Rain chance (24 h)</p>
+      <h3>15%</h3>
+    </div>
+    <div class="minicard">
+      <p>Water used today</p>
+      <h3>28,000 L</h3>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="problem">
+  <h2>The problem</h2>
+  <p class="lead">Odisha has a huge lift irrigation network, but pumps still run on fixed schedules and many points stop working.</p>
+  <div class="numbers">
+    <div class="num">
+      <h3>1.71 lakh</h3>
+      <p>lift irrigation projects built by OLIC</p>
+    </div>
+    <div class="num">
+      <h3>205 of 897</h3>
+      <p>LI points lying defunct in Angul district alone</p>
+    </div>
+    <div class="num">
+      <h3>Electrical</h3>
+      <p>faults are the main reason points go defunct</p>
+    </div>
+    <div class="num">
+      <h3>No record</h3>
+      <p>of how much water or power each farmer used</p>
+    </div>
+  </div>
+  <div class="problems">
+    <div class="prob"><b>Fixed schedules</b><p>Pumps run by habit, not by what the field needs.</p></div>
+    <div class="prob"><b>No visibility</b><p>Operators can't see soil moisture, crop stage or weather.</p></div>
+    <div class="prob"><b>Water and power wasted</b><p>Pumping happens even before rain or when the soil is wet.</p></div>
+    <div class="prob"><b>Pump failures</b><p>Dry running and low voltage burn motors in the middle of the season.</p></div>
+  </div>
+</div>
+
+<div class="section grey2" id="how">
+  <h2>How MoistureX works</h2>
+  <p class="lead">Sensors at the pump and in the field, a small cloud brain, and simple ways for farmers to use it.</p>
+  <div class="steps">
+    <div class="step">
+      <span>1</span>
+      <h4>Sense</h4>
+      <p>Soil sensor for upland fields, float switches for paddy, current sensor on the motor.</p>
+    </div>
+    <div class="step">
+      <span>2</span>
+      <h4>Check weather</h4>
+      <p>Rain forecast for the pump's location from the Open-Meteo API.</p>
+    </div>
+    <div class="step">
+      <span>3</span>
+      <h4>Decide</h4>
+      <p>How many litres the field needs, from land size, crop and soil type. Motor starts by itself when soil is dry.</p>
+    </div>
+    <div class="step">
+      <span>4</span>
+      <h4>Run safely</h4>
+      <p>ESP32 switches the relay and stops the motor on dry run or low voltage.</p>
+    </div>
+    <div class="step">
+      <span>5</span>
+      <h4>Audit</h4>
+      <p>Litres, units of electricity and each farmer's share of the bill.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="features">
+  <h2>What makes it different</h2>
+  <p class="lead">Most projects only switch a pump on when soil is dry. MoistureX plans, protects and audits a pump shared by a whole village.</p>
+  <div class="features">
+    <div class="feature">
+      <h4>Rain skip</h4>
+      <p>If rain is expected in the next 24 hours, watering is skipped and the farmer gets an SMS.</p>
+    </div>
+    <div class="feature">
+      <h4>Paddy mode</h4>
+      <p>Float switches in an AWD pipe keep water between −15 cm and +5 cm. AWD can save up to 30% water.</p>
+    </div>
+    <div class="feature">
+      <h4>Dry run protection</h4>
+      <p>If the motor is ON but no water comes, the current drops and the pump is stopped at once.</p>
+    </div>
+    <div class="feature">
+      <h4>Water and power audit</h4>
+      <p>Water measured by a YF-S401 flow sensor. Units from the current sensor. Cost at Rs 1.50 per unit.</p>
+    </div>
+    <div class="feature">
+      <h4>Call and press 1 2 3</h4>
+      <p>Farmers who can't read call the MoistureX number and hear an Odia menu: 1 status, 2 next turn, 3 start, 4 stop, 5 usage.</p>
+    </div>
+    <div class="feature">
+      <h4>Field setup</h4>
+      <p>Farmer enters land size, soil type and crop. MoistureX works out litres per turn and stops when the flow sensor says it is done.</p>
+    </div>
+    <div class="feature">
+      <h4>Odia first</h4>
+      <p>Website, SMS and voice menu in Odia, so the Pani Panchayat can use it without help.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section grey2" id="hardware">
+  <h2>Hardware and software</h2>
+  <p class="lead">The full demo kit costs about Rs 1,700.</p>
+  <div class="twocol">
+    <div class="listbox">
+      <h4>Hardware</h4>
+      <ul>
+        <li>ESP32 DevKit (WROOM-32)</li>
+        <li>Capacitive soil moisture sensor v1.2</li>
+        <li>ACS712 5A current sensor</li>
+        <li>YF-S401 water flow sensor</li>
+        <li>2 float switches in a PVC pipe</li>
+        <li>5V 1-channel relay module</li>
+        <li>Mini DC water pump + 5V supply</li>
+        <li>10kΩ + 20kΩ resistors, 1N4007 diode</li>
+      </ul>
+    </div>
+    <div class="listbox">
+      <h4>Software</h4>
+      <ul>
+        <li>MicroPython on the ESP32</li>
+        <li>Firebase Realtime Database</li>
+        <li>HTML, CSS, JavaScript website</li>
+        <li>Chart.js for graphs</li>
+        <li>Open-Meteo API for rain forecast</li>
+        <li>Twilio voice API for the call menu</li>
+        <li>SMS alerts in Odia</li>
+        <li>Farmer Call the Device</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="team">
+  <h2>Team TerraByte</h2>
+  <p class="lead">ITER, Siksha 'O' Anusandhan University, Bhubaneswar</p>
+  <div class="team">
+    <div class="member"><div class="face">R</div><h4>Roshan Mishra</h4><p>Team lead, Ideator</p></div>
+    <div class="member"><div class="face">2</div><h4>Sourav Pradhan</h4><p>Research and Pitch</p></div>
+    <div class="member"><div class="face">3</div><h4>Asmit Kumar Satua</h4><p>Frontend and dashboard</p></div>
+    <div class="member"><div class="face">4</div><h4>Sampat Pattanaik</h4><p>FireBase Backend Management</p></div>
+    <div class="member"><div class="face">5</div><h4>Smarina Shree Dash</h4><p>Hardware and MicroPython</p></div>
+  </div>
+</div>
+
+<div class="demoband">
+  <h2>See MoistureX running</h2>
+  <p>Start and stop the motor, watch soil moisture change and see the problem log.</p>
+  <button class="bigbtn white" onclick="openDemo()">Open Demo Dashboard</button>
+</div>
+
+<div class="foot">
+  <p>MoistureX · Team TerraByte · SOA TechExpress 2026</p>
+  <p class="grey">Rain data from Open-Meteo API · Facts from OLIC, OERC and news reports</p>
+</div>
+
+<script src="home.js?v=3"></script>
+</body>
+</html>
