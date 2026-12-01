@@ -343,7 +343,7 @@ Once Firebase is connected, the **ESP32 makes all watering decisions** and the d
 3. Upload the firmware files to the board (**File → Save as → MicroPython device**). A file named `main.py` runs by itself on every power-up.
 
 > [!NOTE]
-> The MicroPython firmware is being written and will be added to the `firmware/` folder. Until then, the dashboard runs in Demo mode.
+> The MicroPython firmware is being written and will be added to the `firmware/` folder. Until then, the dashboard runs in Demo mode. 
 
 ---
 
@@ -446,10 +446,10 @@ MoistureX/
 | Member | Role |
 | :-- | :-- |
 | **Roshan Mishra** ([@roshanm21](https://github.com/roshanm21)) | Team lead, ideator |
-| **Sourav Pradhan** | Research and pitch |
-| **Asmit Kumar Sathua** | Website and dashboard |
-| **Sampat Pattanaik** | Firebase backend management |
-| **Smarina Shree Dash** | Hardware and firmware |
+| **Sourav Pradhan** ([@souravpradhan057](https://github.com/souravpradhan057)) | Research and pitch |
+| **Asmit Kumar Sathua** ([@asmitkumarsathua](https://github.com/asmitkumarsathua)) | Website and dashboard |
+| **Sampat Pattanaik** ([@Sam79-dev](https://github.com/Sam79-dev)) | Firebase backend management |
+| **Smarina Shree Dash**  ([@dashsmarina-a11y](https://github.com/dashsmarina-a11y)) | Hardware and firmware |
 
 </div>
 
