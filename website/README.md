@@ -38,7 +38,7 @@
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-architecture">Architecture</a> •
   <a href="#-hardware">Hardware</a> •
-  <a href="#-getting-started">Getting started</a> •
+  <a href="#-how-to-use">How to use</a> •
   <a href="#-team">Team</a>
 </p>
 
@@ -60,7 +60,7 @@
 - [Wiring](#-wiring)
 - [Works without Wi-Fi](#-works-without-wi-fi)
 - [Tech stack](#-tech-stack)
-- [Getting started](#-getting-started)
+- [How to use](#-how-to-use)
 - [Firebase data format](#-firebase-data-format)
 - [Call menu for farmers](#-call-menu-for-farmers)
 - [Project structure](#-project-structure)
@@ -318,52 +318,25 @@ Farm pump points usually have no Wi-Fi, so MoistureX is designed **offline first
 
 ---
 
-## 🚀 Getting started
+## 🚀 How to use
 
-### 1. Open the live website
-
-👉 **[https://roshx.me/MoistureX/](https://roshx.me/MoistureX/)**
-
-The flow is **Home page → Login → Demo dashboard**:
-
-1. The home page opens first and explains the project.
+1. Open **[roshx.me/MoistureX](https://roshx.me/MoistureX/)**. The home page explains the project.
 2. Tap **Login** (top right) or **See Live Demo**.
 3. Log in with `operator` / `jal123`, or tap **Try Demo without Login**.
 4. The dashboard opens in **Demo mode** with simulated sensors.
 
-### 2. Run the website locally
+**Things to try on the dashboard:**
 
-```bash
-git clone https://github.com/roshanm21/MoistureX.git
-cd MoistureX/website
-```
-
-Open `index.html` with the **VS Code Live Server** extension, or drag the `website` folder onto [Netlify Drop](https://app.netlify.com/drop).
-
-> [!NOTE]
-> Browsers only share location on `https` or `localhost`. Double-clicking the HTML file may block the location prompt.
-
-With no Firebase URL set, the dashboard runs in **Demo mode** with simulated sensors.
-
-### 3. Connect Firebase
-
-1. Create a project in the [Firebase console](https://console.firebase.google.com/) and add a **Realtime Database**.
-2. Put its URL on line 5 of `website/script.js`:
-
-```js
-var firebaseUrl = "https://your-project-default-rtdb.firebaseio.com";
-```
-
-Once Firebase is connected, the **ESP32 makes all watering decisions** and the dashboard switches to monitoring, with the Start / Stop buttons sending commands to the device.
-
-### 4. Flash the ESP32 with MicroPython
-
-1. Install [Thonny](https://thonny.org/).
-2. **Tools → Options → Interpreter →** choose *MicroPython (ESP32)*, select the board's port and click **Install or update MicroPython**.
-3. Upload the firmware files to the board (**File → Save as → MicroPython device**). A file named `main.py` runs by itself on every power-up.
-
-> [!NOTE]
-> The MicroPython firmware is being written and will be added to the `firmware/` folder. Until then, the dashboard runs in Demo mode. 
+| Try this | What happens |
+| :-- | :-- |
+| Drag the **Soil** slider in the red test panel below the dry limit | In **Auto** mode the motor starts by itself after a few seconds |
+| Set **Speed** to 10x or 30x | The watering cycle runs faster, so you can watch it fill and stop |
+| Watch the **Flow sensor** card | Live Hz, pulses, L/min, litres filled and litres left to fill |
+| Drag the **Rain** slider above 60% | Auto start is skipped and the reason appears in the activity log |
+| Enter land size, soil type and crop, then tap **Save** | Litres per turn and run time are recalculated |
+| Tap **Start Motor** / **Stop Motor** | Manual control with a short delay, like a real relay |
+| Tap **Use my location** | The rain forecast switches to your GPS location |
+| Tap **ଓଡ଼ିଆ** | The whole dashboard switches to Odia |
 
 ---
 
