@@ -34,7 +34,8 @@
 </p>
 
 <img src="docs/images/dashboard.jpg" alt="MoistureX dashboard" width="900">
-  <a href="https://roshx.me/MoistureX/">View Demo Website</a>
+<br>
+<a href="https://roshx.me/MoistureX/">View Demo Website</a>
 </div>
 
 ---
