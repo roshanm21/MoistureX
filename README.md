@@ -343,7 +343,7 @@ Once Firebase is connected, the **ESP32 makes all watering decisions** and the d
 3. Upload the firmware files to the board (**File → Save as → MicroPython device**). A file named `main.py` runs by itself on every power-up.
 
 > [!NOTE]
-> The MicroPython firmware is being written and will be added to the `firmware/` folder. Until then, the dashboard runs in Demo mode.
+> The MicroPython firmware is being written and will be added to the `firmware/` folder. Until then, the dashboard runs in Demo mode. 
 
 ---
 
