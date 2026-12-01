@@ -1,4 +1,4 @@
-let lang = localStorage.getItem("lang");
+var lang = localStorage.getItem("lang");
 if (lang == null) {
   lang = "en";
 }
@@ -34,9 +34,9 @@ function changeLang() {
 }
 
 function login() {
-  let user = document.getElementById("username").value;
-  let pass = document.getElementById("password").value;
-  let error = document.getElementById("error");
+  var user = document.getElementById("username").value.trim().toLowerCase();
+  var pass = document.getElementById("password").value.trim();
+  var error = document.getElementById("error");
 
   if (user == "" || pass == "") {
     if (lang == "en") {
