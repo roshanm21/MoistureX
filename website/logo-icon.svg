@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs>
+<clipPath id="dropclip">
+<path d="M32 3 C32 3 11 27 11 41 A21 21 0 0 0 53 41 C53 27 32 3 32 3 Z"/>
+</clipPath>
+</defs>
+<path d="M32 3 C32 3 11 27 11 41 A21 21 0 0 0 53 41 C53 27 32 3 32 3 Z" fill="#1e88e5"/>
+<path d="M32 9 C28 15 20 25 17 33" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+<g clip-path="url(#dropclip)">
+<path d="M8 47 Q20 41 32 47 T56 46 V66 H8 Z" fill="#6d4c41"/>
+<path d="M8 51 Q20 46 32 51 T56 50 V66 H8 Z" fill="#5d4037"/>
+</g>
+<path d="M32 47 V29" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M32 38 C24 38 19.5 33 20 26 C27 26 32 30.5 32 38 Z" fill="#8bc34a"/>
+<path d="M32 33 C39 33 44 28 44 21 C37 21 32 25.5 32 33 Z" fill="#aed581"/>
+</svg>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoistureX - Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashpage">
+
+<div class="top">
+  <div class="logo">
+    <img class="logoimg" src="logo-icon.svg" alt="MoistureX logo">
+    <h2>Moisture<span class="x">X</span></h2>
+    <span class="site" id="sitename">Pump Point 01 · Bhubaneswar</span>
+  </div>
+  <div class="topright">
+    <span id="clock">--:--</span>
+    <span class="online" id="online">● Demo mode</span>
+    <a class="homebtn" id="homebtn" href="index.html">Home</a>
+    <button class="langbtn2" id="langbtn" onclick="changeLang()">ଓଡ଼ିଆ</button>
+    <button class="logout" id="logoutbtn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="leftside">
+
+    <div class="card pumpcard">
+      <div class="titlerow">
+        <p class="cardtitle" id="t_pump">Pump status</p>
+        <div class="modebox">
+          <button class="modebtn" id="autobtn" onclick="setMode('auto')">Auto</button>
+          <button class="modebtn" id="manualbtn" onclick="setMode('manual')">Manual</button>
+        </div>
+      </div>
+      <div class="pumprow">
+        <div class="light" id="light"></div>
+        <h1 id="pumpstatus">OFF</h1>
+      </div>
+      <p class="small2" id="pumpdetail">Motor is stopped</p>
+      <div class="btnrow">
+        <button class="startbtn" id="startbtn" onclick="startPump()">Start Motor</button>
+        <button class="stopbtn" id="stopbtn" onclick="stopPump()">Stop Motor</button>
+      </div>
+      <p class="waiting" id="waiting"></p>
+    </div>
+
+    <div class="card">
+      <p class="cardtitle" id="t_soil">Soil moisture</p>
+      <div class="soilrow">
+        <h1 id="soilpercent">--%</h1>
+        <span class="soiltag" id="soiltag">--</span>
+      </div>
+      <div class="bar"><div class="fill" id="soilfill"></div></div>
+      <p class="small2"><span id="t_raw">Sensor value</span>: <b id="soilraw">----</b> <span class="grey" id="autonote">· auto below 35%</span></p>
+    </div>
+
+    <div class="card">
+      <div class="titlerow">
+        <p class="cardtitle" id="t_flowcard">Flow sensor (YF-S401)</p>
+        <span class="grey">Hz ÷ 98 = L/min</span>
+      </div>
+      <table class="details">
+        <tr><td id="t_signal">Sensor signal</td><td><span id="flowhz">0 Hz</span> · <span id="pulses">0</span> <span id="t_pulses">pulses</span></td></tr>
+        <tr><td id="t_flow">Flow</td><td id="flow">0.0 L/min</td></tr>
+        <tr><td id="t_motor">Motor</td><td id="motorline">0.00 A · 5.0 V</td></tr>
+      </table>
+      <div class="runrow">
+        <span id="t_thisrun">This run</span>
+        <b id="runlitres">0 / 0 L</b>
+      </div>
+      <div class="bar"><div class="fill" id="runfill"></div></div>
+    </div>
+
+    <div class="card testbox">
+      <p class="testtitle">Test panel</p>
+      <div class="testrow">
+        <span>Soil</span>
+        <input type="range" id="soilslider" min="0" max="100" value="50" oninput="setSoil()">
+        <b id="soilval">--%</b>
+      </div>
+      <div class="testrow">
+        <span>Speed</span>
+        <select id="speed" onchange="setSpeed()">
+          <option value="1">1x</option>
+          <option value="5">5x</option>
+          <option value="10">10x</option>
+          <option value="30">30x</option>
+        </select>
+        <span class="grey">time speed</span>
+      </div>
+      <div class="testrow">
+        <span>Rain</span>
+        <input type="range" id="rainslider" min="0" max="100" value="0" oninput="setRain()">
+        <b id="rainval">API</b>
+      </div>
+      <div class="testbtns">
+        <button class="apibtn" onclick="useApiRain()">Real API rain</button>
+        <button class="apibtn" onclick="askLocation()">Use my location</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="middle">
+
+    <div class="card setup" id="setupcard">
+      <div class="setuprow">
+        <div class="field">
+          <label id="l_land">Land size</label>
+          <div class="inline">
+            <input type="number" id="landsize" min="0" step="0.01">
+            <select id="landunit">
+              <option value="acre">acre</option>
+              <option value="decimal">decimal</option>
+              <option value="hectare">hectare</option>
+              <option value="sqm">m²</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label id="l_soiltype">Soil type</label>
+          <select id="soiltype">
+            <option value="sandy">Sandy</option>
+            <option value="loamy">Loamy</option>
+            <option value="clay">Clay</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="l_crop">Crop</label>
+          <select id="crop">
+            <option value="vegetable">Vegetables</option>
+            <option value="pulses">Pulses</option>
+            <option value="paddy">Paddy</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="l_pumpflow">Pump flow</label>
+          <div class="inline"><input type="number" id="pumpflow" min="0" step="0.1"><span class="unit">L/min</span></div>
+        </div>
+        <button class="savebtn" id="savebtn" onclick="saveSetup()">Save</button>
+        <div class="result">
+          <p id="l_result">Water per turn</p>
+          <h3 id="needwater">-- L</h3>
+          <p class="grey" id="needtime">--</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="statrow">
+      <div class="stat">
+        <p id="t_runtime">Motor runtime today</p>
+        <h2 id="runtime">00:00:00</h2>
+      </div>
+      <div class="stat">
+        <p id="t_water">Water used today</p>
+        <h2 id="water">0 L</h2>
+      </div>
+      <div class="stat">
+        <p id="t_units">Electricity today</p>
+        <h2 id="units">0.000 kWh</h2>
+      </div>
+      <div class="stat">
+        <p id="t_rain">Rain chance (24 h)</p>
+        <h2 id="rain">--%</h2>
+        <span class="apinote" id="rainnote">Open-Meteo API</span>
+      </div>
+    </div>
+
+    <div class="card chartcard">
+      <div class="charttop">
+        <p class="cardtitle" id="t_chart">Pump ON / OFF and soil moisture</p>
+        <span class="grey" id="t_chartnote">updates every 5 seconds</span>
+      </div>
+      <div class="chartbox">
+        <canvas id="pumpchart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rightside">
+    <div class="card logcard">
+      <div class="logtop">
+        <p class="cardtitle" id="t_log">Activity log</p>
+        <button class="clearbtn" id="clearbtn" onclick="clearLog()">Clear</button>
+      </div>
+      <div class="filters">
+        <button class="filter active" id="f_all" onclick="filterLog('all')">All</button>
+        <button class="filter" id="f_pump" onclick="filterLog('pump')">Pump</button>
+        <button class="filter" id="f_issue" onclick="filterLog('issue')">Issues</button>
+      </div>
+      <div class="loglist" id="loglist"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80">
+<defs>
+<clipPath id="dropclip2">
+<path d="M40 7 C40 7 19 31 19 45 A21 21 0 0 0 61 45 C61 31 40 7 40 7 Z"/>
+</clipPath>
+</defs>
+<path d="M40 7 C40 7 19 31 19 45 A21 21 0 0 0 61 45 C61 31 40 7 40 7 Z" fill="#1e88e5"/>
+<path d="M40 13 C36 19 28 29 25 37" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+<g clip-path="url(#dropclip2)">
+<path d="M16 51 Q28 45 40 51 T64 50 V70 H16 Z" fill="#6d4c41"/>
+<path d="M16 55 Q28 50 40 55 T64 54 V70 H16 Z" fill="#5d4037"/>
+</g>
+<path d="M40 51 V33" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<path d="M40 42 C32 42 27.5 37 28 30 C35 30 40 34.5 40 42 Z" fill="#8bc34a"/>
+<path d="M40 37 C47 37 52 32 52 25 C45 25 40 29.5 40 37 Z" fill="#aed581"/>
+<text x="74" y="52" font-family="Poppins, Arial, sans-serif" font-size="36" font-weight="600" fill="#1f4d33">Moisture<tspan fill="#1e88e5">X</tspan></text>
+<text x="76" y="70" font-family="Poppins, Arial, sans-serif" font-size="11" fill="#5f7a68" letter-spacing="1.5">SMART LIFT IRRIGATION</text>
+</svg>

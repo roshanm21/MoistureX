@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoistureX - Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loginpage">
+
+<div class="loginbox">
+  <div class="logo">
+    <img class="logoimg big" src="logo-icon.svg" alt="MoistureX logo">
+    <h1>Moisture<span class="x">X</span></h1>
+  </div>
+  <p class="sub" id="subtext">Smart lift irrigation for Pani Panchayat</p>
+
+  <label id="userlabel">Username</label>
+  <input type="text" id="username" placeholder="Enter username">
+
+  <label id="passlabel">Password</label>
+  <input type="password" id="password" placeholder="Enter password">
+
+  <p id="error"></p>
+
+  <button id="loginbtn" onclick="login()">Login</button>
+
+  <button class="langbtn" id="langbtn" onclick="changeLang()">ଓଡ଼ିଆ</button>
+
+  <p class="small">Demo login: operator / jal123</p>
+</div>
+
+<p class="footer">Team TerraByte · SOA TechExpress 2026</p>
+
+<script src="login.js"></script>
+</body>
+</html>
