@@ -36,7 +36,7 @@
 <img src="docs/images/dashboard.jpg" alt="MoistureX dashboard" width="900">
 
 </div>
-
+<a  href="https://roshx.me/MoistureX" <a https://img.shields.io/badge/Demo%20Website-View-4e7f4d?style=for-the-badge></a>><a/>
 ---
 
 ## 📑 Table of contents
@@ -331,7 +331,7 @@ The flow is **Login → Landing page → Demo dashboard**. With no Firebase URL 
 2. Put its URL on line 5 of `website/script.js`:
 
 ```js
-var firebaseUrl = "https://your-project-default-rtdb.firebaseio.com";
+let firebaseUrl = "https://your-project-default-rtdb.firebaseio.com";
 ```
 
 Once Firebase is connected, the **ESP32 makes all watering decisions** and the dashboard switches to monitoring, with the Start / Stop buttons sending commands to the device.
