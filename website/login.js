@@ -4,7 +4,7 @@ if (lang == null) {
 }
 
 if (localStorage.getItem("loggedin") == "yes") {
-  window.location.href = "index.html";
+  window.location.href = "dashboard.html";
 }
 
 function showLang() {
@@ -52,7 +52,7 @@ function login() {
   if (user == "operator" && pass == "jal123") {
     localStorage.setItem("loggedin", "yes");
     localStorage.setItem("user", user);
-    window.location.href = "index.html";
+    window.location.href = "dashboard.html";
   } else {
     if (lang == "en") {
       error.innerHTML = "Wrong username or password";
@@ -65,7 +65,7 @@ function login() {
 function demoLogin() {
   localStorage.setItem("loggedin", "yes");
   localStorage.setItem("user", "demo");
-  window.location.href = "index.html";
+  window.location.href = "dashboard.html";
 }
 
 document.getElementById("password").addEventListener("keyup", function (e) {

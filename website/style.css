@@ -152,6 +152,17 @@ button {
   margin-top: 15px;
 }
 
+.backhome {
+  color: white;
+  font-size: 14px;
+  margin-top: 18px;
+  text-decoration: none;
+}
+
+.backhome:hover {
+  text-decoration: underline;
+}
+
 .footer {
   color: white;
   font-size: 13px;
